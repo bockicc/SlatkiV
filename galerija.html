@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slatki V | Galerija</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@200;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lightbox { display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); justify-content: center; align-items: center; }
+        .lightbox img { max-width: 85%; max-height: 80%; border-radius: 8px; box-shadow: 0 0 30px rgba(255, 77, 109, 0.3); object-fit: contain; }
+        .close-lightbox { position: absolute; top: 30px; right: 40px; color: #fff; font-size: 50px; }
+        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); color: white; font-size: 60px; padding: 20px; transition: 0.3s; user-select: none; }
+        .nav-btn:hover { color: var(--accent); }
+        .prev { left: 20px; } .next { right: 20px; }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo"><span class="logo-text">SLATKI <span class="v-accent">V</span></span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">POČETNA</a></li>
+                <li><a href="galerija.html" class="active">GALERIJA</a></li>
+                <li><a href="kontakt.html" class="contact-link">KONTAKT</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-padding">
+        <section class="album-container">
+            <div class="album-card" onclick="openGallery('rodjendani')">
+                <div class="album-preview" style="background-image: url('https://images.unsplash.com/photo-1530103043960-ef38714abb15?q=80&w=800');"></div>
+                <div class="album-overlay"><h3>Dečiji Rođendani</h3></div>
+            </div>
+            <div class="album-card" onclick="openGallery('krstenja')">
+                <div class="album-preview" style="background-image: url('https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=800');"></div>
+                <div class="album-overlay"><h3>Krštenja</h3></div>
+            </div>
+            <div class="album-card" onclick="openGallery('proslave')">
+                <div class="album-preview" style="background-image: url('https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=800');"></div>
+                <div class="album-overlay"><h3>Proslave & 18+</h3></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox" onclick="closeLightbox()">×</span>
+        <span class="nav-btn prev" onclick="changeImage(-1)">❮</span>
+        <img id="lightbox-img" src="">
+        <span class="nav-btn next" onclick="changeImage(1)">❯</span>
+    </div>
+
+    <footer><p>© 2026 | <span class="brand">VelDeep</span> • Kruševac</p></footer>
+
+    <script>
+        const galleries = { 'rodjendani': ['torta1.jfif', 'torta2.png'], 'krstenja': ['krstenje1.jfif', 'krstenje2.png'], 'proslave': ['18rodjendan1.jfif', '18rodjendan2.jfif'] };
+        let currentGallery = []; let currentIndex = 0;
+        function openGallery(category) { currentGallery = galleries[category]; currentIndex = 0; updateLightbox(); document.getElementById('lightbox').style.display = 'flex'; }
+        function updateLightbox() { document.getElementById('lightbox-img').src = currentGallery[currentIndex]; }
+        function changeImage(step) { currentIndex += step; if (currentIndex >= currentGallery.length) currentIndex = 0; if (currentIndex < 0) currentIndex = currentGallery.length - 1; updateLightbox(); }
+        function closeLightbox() { document.getElementById('lightbox').style.display = 'none'; }
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+    </script>
+</body>
+</html>

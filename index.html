@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slatki V | Početna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Montserrat:wght@200;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo"><span class="logo-text">SLATKI <span class="v-accent">V</span></span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">POČETNA</a></li>
+                <li><a href="galerija.html">GALERIJA</a></li>
+                <li><a href="kontakt.html" class="contact-link">KONTAKT</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Umetnost koja se <br> <i>topi</i> pod nepcima.</h1>
+                <p>Nismo samo poslastičarnica. Mi smo čuvari vaših najslađih uspomena.</p>
+                <a href="galerija.html" class="btn-primary">UĐI U CARSTVO UKUSA</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 | <span class="brand">VelDeep</span> • Kruševac</p>
+    </footer>
+
+    <script>
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+    </script>
+</body>
+</html>

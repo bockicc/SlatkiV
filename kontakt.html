@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slatki V | Kontakt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@200;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo"><span class="logo-text">SLATKI <span class="v-accent">V</span></span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">POČETNA</a></li>
+                <li><a href="galerija.html">GALERIJA</a></li>
+                <li><a href="kontakt.html" class="active contact-link">KONTAKT</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-padding">
+        <div class="contact-layout">
+            <a href="https://www.google.com/maps/place/SLATKI+V/@43.5779008,21.2975,1184m/data=!3m1!1e3!4m6!3m5!1s0x47568803d81b1185:0x202586c04ca480eb!8m2!3d43.5779025!4d21.3026658!16s%2Fg%2F11_scwfzj?entry=ttu&g_ep=EgoyMDI2MDMxOC4xIKXMDSoASAFQAw%3D%3D" target="_blank" style="text-decoration: none; color: inherit; display: block;">
+                <div class="contact-box animated-box">
+                    <span class="box-label">LOKACIJA</span>
+                    <h3>Aleksandrovačka 15, Kruševac</h3>
+                </div>
+            </a>
+            
+            <div class="contact-box animated-box">
+                <span class="box-label">RADNO VREME</span>
+                <h3>Uvek dostupni za vaše najslađe trenutke</h3>
+                <p>Pon - Sub: 09h - 17h | Ned: 09h - 12h</p>
+            </div>
+
+            <div class="contact-box animated-box">
+                <span class="box-label">KONTAKT TELEFON</span>
+                <h3>+381 37 456 613</h3>
+            </div>
+        </div>
+    </main>
+
+    <footer><p>© 2026 | <span class="brand">VelDeep</span> • Kruševac</p></footer>
+
+    <script>
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+    </script>
+</body>
+</html>
